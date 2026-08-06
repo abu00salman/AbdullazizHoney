@@ -21,7 +21,7 @@
 4. اذهب إلى **Settings → Pages**.
 5. تحت **Source** اختر **Deploy from a branch**، ثم الفرع `main` والمجلد `/ (root)`، واضغط **Save**.
 6. انتظر دقيقة أو دقيقتين، وسيظهر الرابط في نفس الصفحة:
-   `https://USERNAME.github.io/honey/`
+   `https://abu00salman.github.io/AbdullazizHoney/`
 
 > إذا أردت الموقع على العنوان الرئيسي `https://USERNAME.github.io` مباشرة، سمِّ المستودع
 > `USERNAME.github.io` بدل `honey` — والباقي نفس الخطوات.
