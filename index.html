@@ -307,12 +307,12 @@ footer{padding:34px 0;border-top:1px solid var(--line);font-size:13.5px;color:va
 /* ════ STORE ADDITIONS ════ */
 .drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.46);z-index:200;opacity:0;pointer-events:none;transition:opacity .35s}
 .drawer-overlay.open{opacity:1;pointer-events:all}
-.drawer{position:fixed;top:0;inset-inline-end:-100%;width:min(420px,100%);height:100%;z-index:201;
-  background:var(--surface);box-shadow:-8px 0 40px rgba(0,0,0,.22);transition:inset-inline-end .38s cubic-bezier(.2,.8,.3,1);
+.drawer{position:fixed;top:0;right:0;width:min(420px,100%);height:100%;z-index:201;
+  background:var(--surface);box-shadow:-8px 0 40px rgba(0,0,0,.22);
+  transform:translateX(110%);transition:transform .38s cubic-bezier(.2,.8,.3,1);
   display:flex;flex-direction:column;overflow:hidden}
-html[dir="rtl"] .drawer{inset-inline-end:auto;inset-inline-start:-100%;box-shadow:8px 0 40px rgba(0,0,0,.22)}
-.drawer.open{inset-inline-start:0}
-html:not([dir="rtl"]) .drawer.open{inset-inline-end:0;inset-inline-start:auto}
+html[dir="rtl"] .drawer{right:auto;left:0;transform:translateX(-110%);box-shadow:8px 0 40px rgba(0,0,0,.22)}
+.drawer.open{transform:translateX(0) !important}
 .drawer-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex:none}
 .drawer-head h2{font-family:var(--f-display);font-size:22px;margin:0}
 .drawer-body{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px}
@@ -1105,6 +1105,12 @@ const Router = (() => {
     document.querySelectorAll("[data-view]").forEach(el => {
       el.style.display = el.dataset.view === name ? "block" : "none";
     });
+    // أغلق الدرج وأعد overflow عند أي تنقل
+    var overlay = document.getElementById('cartOverlay');
+    var drawer  = document.getElementById('cartDrawer');
+    if (overlay) overlay.classList.remove('open');
+    if (drawer)  drawer.classList.remove('open');
+    document.body.style.overflow = '';
     if (views[name]) views[name](data);
     window.scrollTo(0, 0);
     // حدّث الرابط بدون إعادة تحميل
@@ -1294,6 +1300,12 @@ function closeCart() {
   document.getElementById('cartOverlay').classList.remove('open');
   document.getElementById('cartDrawer').classList.remove('open');
   document.body.style.overflow = '';
+}
+
+function goView(name) {
+  closeCart();
+  // تأخير بسيط بعد إغلاق الدرج قبل التنقل
+  setTimeout(function() { Router.show(name); }, 80);
 }
 
 function renderDrawer() {
