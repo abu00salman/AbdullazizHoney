@@ -93,12 +93,14 @@ const PRODUCTS = [
     avail: false,
     fam: false,
     diab: false,
+    soon: "يتوفر خلال يومين",
+    priceFrom: "300 ر.س / كجم",
     taste: "أغمق الأنواع وأثقلها قوامًا، طعمه دافئ عميق يبقى باللسان.",
     c1: "#E0A031", c2: "#4E2405",
     variants: [
       { id:"sidr-250",  label:"250 جم", price:120, stock:0 },
       { id:"sidr-500",  label:"500 جم", price:220, stock:0 },
-      { id:"sidr-1000", label:"1 كجم",  price:400, stock:0 },
+      { id:"sidr-1000", label:"1 كجم",  price:300, stock:0 },
     ],
   },
   {
