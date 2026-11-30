@@ -674,6 +674,7 @@ const PRODUCTS = [
     avail: true,
     fam: true,
     diab: true,
+    priceFrom: "250 ر.س / كجم",
     taste: "ذهبي مائل للحمرة، حلاوته متوازنة ورائحته زهرية واضحة.",
     c1: "#EEA93A", c2: "#7A360B",
     variants: [
@@ -691,6 +692,7 @@ const PRODUCTS = [
     avail: true,
     fam: true,
     diab: true,
+    priceFrom: "250 ر.س / كجم",
     taste: "عنبري متوسط، طعمه هادئ ما يطغى على شيء تاكله معه.",
     c1: "#DFA43A", c2: "#8A4E12",
     variants: [
@@ -708,6 +710,7 @@ const PRODUCTS = [
     avail: true,
     fam: false,
     diab: false,
+    priceFrom: "350 ر.س / كجم",
     taste: "أغمق الأنواع وأثقلها قوامًا، طعمه دافئ عميق يبقى باللسان.",
     c1: "#E0A031", c2: "#4E2405",
     variants: [
@@ -1160,7 +1163,6 @@ function productCard(p) {
   var minPrice = Math.min.apply(null, p.variants.map(function(v) { return v.price; }));
   var maxStock  = Math.max.apply(null, p.variants.map(function(v) { return v.stock || 0; }));
   var avail = p.avail && maxStock > 0;
-  var kilo = p.variants.filter(function(v) { return /1000$/.test(v.id); })[0];
   var badges = '';
   if (p.fam) badges += '<span class="fam">من فصيلة الطلح</span>';
   if (p.diab) badges += '<span class="diab">مناسب لمرضى السكري *</span>';
@@ -1177,8 +1179,7 @@ function productCard(p) {
     + '<div class="meta">'
     + '<div class="row"><span>موسم القطاف</span><b>' + p.season + '</b></div>'
     + '<div class="row"><span>القوام</span><span>' + pips(p.body) + '</span></div>'
-    + '<div class="row"><span>السعر يبدأ من</span><b style="color:var(--gold-2)">' + fmt(minPrice) + '</b></div>'
-    + (kilo ? '<div class="row"><span>سعر الكيلو</span><b style="color:var(--gold-2)">' + fmt(kilo.price) + '</b></div>' : '')
+    + '<div class="row"><span>السعر يبدأ من</span><b style="color:var(--gold-2)">' + (p.priceFrom || fmt(minPrice)) + '</b></div>'
     + '</div>' + btn + '</article>';
 }
 

@@ -59,6 +59,7 @@ const PRODUCTS = [
     avail: true,
     fam: true,
     diab: true,
+    priceFrom: "250 ر.س / كجم",
     taste: "ذهبي مائل للحمرة، حلاوته متوازنة ورائحته زهرية واضحة.",
     c1: "#EEA93A", c2: "#7A360B",
     variants: [
@@ -76,6 +77,7 @@ const PRODUCTS = [
     avail: true,
     fam: true,
     diab: true,
+    priceFrom: "250 ر.س / كجم",
     taste: "عنبري متوسط، طعمه هادئ ما يطغى على شيء تاكله معه.",
     c1: "#DFA43A", c2: "#8A4E12",
     variants: [
@@ -93,6 +95,7 @@ const PRODUCTS = [
     avail: true,
     fam: false,
     diab: false,
+    priceFrom: "350 ر.س / كجم",
     taste: "أغمق الأنواع وأثقلها قوامًا، طعمه دافئ عميق يبقى باللسان.",
     c1: "#E0A031", c2: "#4E2405",
     variants: [
